@@ -68,7 +68,6 @@ const el = {};
   'prev-btn', 'next-btn', 'finish-part-btn',
   'question-card', 'q-instruction', 'passage-box', 'passage-text', 'passage-speak',
   'q-stem-text', 'stem-speak', 'q-options',
-  'cheer', 'cheer-text', 'cheer-btn',
   'results', 'score-value', 'score-detail', 'stat-minutes', 'stat-questions', 'stat-correct',
   'review', 'restart-btn',
 ].forEach((id) => {
@@ -143,7 +142,6 @@ el['prev-btn'].addEventListener('click', () => goToQuestion(state.questionIndex 
 el['next-btn'].addEventListener('click', () => goToQuestion(state.questionIndex + 1));
 el['finish-part-btn'].addEventListener('click', finishPart);
 el['restart-btn'].addEventListener('click', () => location.reload());
-el['cheer-btn'].addEventListener('click', () => { el.cheer.hidden = true; });
 el['stem-speak'].addEventListener('click', () => speak(el['q-stem-text'].textContent));
 el['passage-speak'].addEventListener('click', () => {
   const part = state.parts[state.partIndex];
@@ -400,43 +398,10 @@ function goToQuestion(index) {
   renderQuestion();
 }
 
-const CHEERS = [
-  'יש לך את זה נסיך!',
-  'בחור על Hakef Kefaak',
-  'עוד שתי מילים לאוצר מילים ואתה מזרים לטינות בטיול',
-  'מסע של אלף צעדים מתחיל בצעד אחד - ברנשטיין ערן',
-  'פשוש מה זהו? זאת הסימולציה האחרונה להיום?',
-  'רואה את הציון שלך? יופי. אם אתה מרוצה אז גם אני מרוצה :)',
-  'נחישות מינימום כמו של ברק בדואלינגו',
-];
-
-// The place in the list is kept on the device, not in a variable:
-// finishing a simulation and starting another reloads the page, which
-// would otherwise send every run back to the first message.
-const CHEER_INDEX_KEY = 'cheerIndex';
-
-function nextCheer() {
-  let index = 0;
-  try {
-    index = Number(localStorage.getItem(CHEER_INDEX_KEY)) || 0;
-    localStorage.setItem(CHEER_INDEX_KEY, (index + 1) % CHEERS.length);
-  } catch {
-    // storage unavailable - everyone gets the first message
-  }
-  return CHEERS[index % CHEERS.length];
-}
-
-function showCheer() {
-  el['cheer-text'].textContent = nextCheer();
-  el.cheer.hidden = false;
-  el['cheer-btn'].focus();
-}
-
 function finishPart() {
   state.lockedParts[state.partIndex] = true;
   if (state.partIndex === state.parts.length - 1) {
     showResults();
-    showCheer();
     return;
   }
   openPart(state.partIndex + 1);

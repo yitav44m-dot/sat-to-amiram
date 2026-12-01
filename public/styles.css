@@ -559,42 +559,6 @@ select:focus-visible { outline: none; border-color: var(--primary); }
   .picker h1 { font-size: 1.65rem; }
 }
 
-.cheer-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 9, 25, 0.72);
-  backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  z-index: 10;
-}
-
-.cheer-backdrop[hidden] { display: none; }
-
-.cheer-card {
-  background: var(--card-solid);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-lg);
-  padding: 32px 28px 28px;
-  max-width: 420px;
-  width: 100%;
-  text-align: center;
-  box-shadow: var(--shadow-glow);
-}
-
-.cheer-text {
-  margin: 0 0 24px;
-  font-size: 1.28rem;
-  font-weight: 800;
-  line-height: 1.45;
-  background: var(--grad-gold);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
