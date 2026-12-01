@@ -70,6 +70,7 @@ const el = {};
   'q-stem-text', 'stem-speak', 'q-options',
   'results', 'score-value', 'score-detail', 'stat-minutes', 'stat-questions', 'stat-correct',
   'review', 'restart-btn',
+  'promo', 'promo-close',
 ].forEach((id) => {
   el[id] = document.getElementById(id);
 });
@@ -449,6 +450,21 @@ function explainControl(question) {
   return wrap;
 }
 
+// The referral waits until the review has been scrolled into - showing it
+// the moment the score appears would bury the very thing the simulation
+// was run for.
+const PROMO_AFTER_PX = 500;
+
+function onPromoScroll() {
+  if (window.scrollY < PROMO_AFTER_PX) return;
+  window.removeEventListener('scroll', onPromoScroll);
+  el.promo.hidden = false;
+  el['promo-close'].focus();
+}
+
+el['promo-close'].addEventListener('click', () => { el.promo.hidden = true; });
+el.promo.addEventListener('click', (e) => { if (e.target === el.promo) el.promo.hidden = true; });
+
 function showResults() {
   clearInterval(state.ticker);
   window.speechSynthesis?.cancel();
@@ -538,4 +554,8 @@ function showResults() {
   el['stat-minutes'].textContent = minutes;
   el['stat-questions'].textContent = totalMandatory;
   el['stat-correct'].textContent = correctCount;
+
+  el.promo.hidden = true;
+  window.scrollTo(0, 0);
+  window.addEventListener('scroll', onPromoScroll, { passive: true });
 }

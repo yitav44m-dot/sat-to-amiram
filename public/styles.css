@@ -128,18 +128,22 @@ body {
 
 .picker { text-align: center; padding: 40px 24px 36px; }
 
-.brand {
+.brand, .promo-logo {
   display: inline-block;
   line-height: 0;
   border-radius: 50%;
-  margin-bottom: 20px;
   transition: transform var(--ease), box-shadow var(--ease);
   box-shadow: var(--shadow-glow);
 }
 
-.brand:hover { transform: translateY(-2px); box-shadow: 0 0 56px rgba(0, 192, 160, 0.5), 0 22px 55px -15px rgba(0, 192, 160, 0.5); }
+.brand { margin-bottom: 20px; }
 
-.brand img {
+.brand:hover, .promo-logo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 56px rgba(0, 192, 160, 0.5), 0 22px 55px -15px rgba(0, 192, 160, 0.5);
+}
+
+.brand img, .promo-logo img {
   width: 148px;
   height: 148px;
   border-radius: 50%;
@@ -147,6 +151,8 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.14);
   display: block;
 }
+
+.promo-logo img { width: 124px; height: 124px; }
 
 .picker h1 {
   margin: 0 0 8px;
@@ -557,6 +563,74 @@ select:focus-visible { outline: none; border-color: var(--primary); }
   .picker { padding: 30px 16px 28px; }
   .brand img { width: 118px; height: 118px; }
   .picker h1 { font-size: 1.65rem; }
+}
+
+/* ---------- referral ---------- */
+
+.promo-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 9, 25, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 10;
+}
+
+.promo-backdrop[hidden] { display: none; }
+
+.promo-card {
+  position: relative;
+  background: var(--card-solid);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 34px 30px 30px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-glow);
+}
+
+.promo-close {
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 13px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease);
+}
+
+.promo-close:hover { background: rgba(255, 255, 255, 0.12); color: var(--text); }
+
+.promo-text {
+  margin: 4px 0 24px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.promo-cta {
+  display: block;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary-glow);
+}
+
+@media (max-width: 620px) {
+  .promo-card { padding: 30px 20px 26px; }
+  .promo-text { font-size: 1rem; }
+  .promo-logo img { width: 108px; height: 108px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
